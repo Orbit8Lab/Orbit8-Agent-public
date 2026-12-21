@@ -1,0 +1,26 @@
+# Orbit8 job workspace — declared state.
+# The Job Controller re-derives the phase from artifacts on disk and reconciles
+# against this file ("state can't lie"). Maintained by hand in this shape.
+job: <slug>
+game: <Game Title>
+client: <client org>
+client_lang: <BCP-47 of the client team's working language>
+source_lang: <BCP-47>
+target_langs: []
+engine_format: <po | xlsx | csv | json>
+created: YYYY-MM-DD
+
+# Declared phase — one of:
+# INTAKE INGEST CONTEXT ASSET PILOT PRODUCTION LQA TESTING RELEASE INCREMENTAL
+declared_phase: INTAKE
+
+# Human gates.
+gates:
+  G0_scope:           {status: pending}   # intake form + market report reviewed
+  G1_asset_lock:      {status: pending}   # glossary review sheet + health report
+  G2_pilot_signoff:   {status: pending}   # pilot module + critic findings + cost
+  G3_flagged_review:  {status: pending}   # strings failing after max repair + LQA report
+  G4_test_signoff:    {status: pending}   # in-game test rounds closed
+  G5_delivery:        {status: pending}   # deliverables manifest
+# approved entry shape:
+#   G1_asset_lock: {status: approved, by: <name>, date: YYYY-MM-DD, note: "..."}

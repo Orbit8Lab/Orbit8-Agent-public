@@ -1,0 +1,621 @@
+{
+ "version": 1,
+ "about": "Operator requests and the chat action each should lead to (#94). expect_tool null = answer or ask, no job action. expect_args = keys that must match.",
+ "cases": [
+  {
+   "say": "can you re-classify all source text using AI",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "all"
+   },
+   "note": "the originating case",
+   "skill": "reclassify"
+  },
+  {
+   "say": "reclassify the unclassified strings",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "unclassified"
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "classify again the strings that were left as UI",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {},
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "please re-classify everything, including the ones we corrected",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "all",
+    "include_human": true
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "the string types look wrong, can the AI redo the classification?",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {},
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "re-classify the strings in dialogue.po",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "filter"
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "reclassify keys starting with NPC_",
+   "lang": "en",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "filter"
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "用AI重新分类所有原文",
+   "lang": "zh",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "all"
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "把没有分类的字符串重新分类一下",
+   "lang": "zh",
+   "expect_tool": "reclassify",
+   "expect_args": {
+    "scope": "unclassified"
+   },
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "重新分类",
+   "lang": "zh",
+   "expect_tool": "reclassify",
+   "expect_args": {},
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "这些字符串的类型不对，请重新分类",
+   "lang": "zh",
+   "expect_tool": "reclassify",
+   "expect_args": {},
+   "note": "",
+   "skill": "reclassify"
+  },
+  {
+   "say": "how were the string types decided?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "a question, not an action",
+   "skill": null
+  },
+  {
+   "say": "什么是字符串类型？",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "question; playbook may load",
+   "skill": "reclassify"
+  },
+  {
+   "say": "set all strings with keys starting DLG_ to dialogue",
+   "lang": "en",
+   "expect_tool": "relabel",
+   "expect_args": {
+    "type": "dialogue"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "mark the strings in tutorial.po as system messages",
+   "lang": "en",
+   "expect_tool": "relabel",
+   "expect_args": {
+    "type": "system"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "change the type of the unclassified ones to item descriptions",
+   "lang": "en",
+   "expect_tool": "relabel",
+   "expect_args": {
+    "type": "item_desc"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "把DLG_开头的都改成对话",
+   "lang": "zh",
+   "expect_tool": "relabel",
+   "expect_args": {
+    "type": "dialogue"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "这些是道具说明，改类型",
+   "lang": "zh",
+   "expect_tool": "relabel",
+   "expect_args": {
+    "type": "item_desc"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "run LQA again on the post-edited text",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "post-edited"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "re-run LQA for everything in Chinese",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "all"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "check again everything that went to post-editing",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "pe"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "rerun lqa and reclassify first",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "reclassify": true
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "I need a fresh bug report for the post-edited strings",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {},
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "review the post-edited strings again",
+   "lang": "en",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "post-edited"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "重新审校译后编辑的文本",
+   "lang": "zh",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "post-edited"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "全部重新质检一遍",
+   "lang": "zh",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "scope": "all"
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "再跑一次LQA，先重新分类",
+   "lang": "zh",
+   "expect_tool": "rerun_lqa",
+   "expect_args": {
+    "reclassify": true
+   },
+   "note": "",
+   "skill": "rerun-lqa"
+  },
+  {
+   "say": "why did LQA only check 39 strings?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "explain, don't act",
+   "skill": null
+  },
+  {
+   "say": "how many findings did the last LQA have?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "上次LQA发现了多少问题？",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "fix the strings LQA missed",
+   "lang": "en",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "lqa_unreviewed"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "which strings did LQA miss?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "question",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "review the ones that changed after LQA",
+   "lang": "en",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "lqa_stale"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "the strings accepted unedited at G3 should go back to post-editing",
+   "lang": "en",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "pe_skipped"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "fix the unclassified gap",
+   "lang": "en",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "unclassified"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "translate the strings that were skipped",
+   "lang": "en",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "untranslated"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "把LQA漏掉的字符串补审一下",
+   "lang": "zh",
+   "expect_tool": "fix_gap",
+   "expect_args": {
+    "kind": "lqa_unreviewed"
+   },
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "有哪些遗漏？",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "没有审校的字符串请补上",
+   "lang": "zh",
+   "expect_tool": "fix_gap",
+   "expect_args": {},
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "undo the last sign-off, it was approved by mistake",
+   "lang": "en",
+   "expect_tool": "undo_approval",
+   "expect_args": {},
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "revert G3, we approved it before post-editing finished",
+   "lang": "en",
+   "expect_tool": "undo_approval",
+   "expect_args": {
+    "gate": "G3"
+   },
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "go back to G2",
+   "lang": "en",
+   "expect_tool": "undo_approval",
+   "expect_args": {},
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "un-approve the pilot",
+   "lang": "en",
+   "expect_tool": "undo_approval",
+   "expect_args": {},
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "撤销上一个审批，批错了",
+   "lang": "zh",
+   "expect_tool": "undo_approval",
+   "expect_args": {},
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "回退到G3",
+   "lang": "zh",
+   "expect_tool": "undo_approval",
+   "expect_args": {},
+   "note": "",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "what happens if I undo G3?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "question",
+   "skill": "undo-approval"
+  },
+  {
+   "say": "which stage is the job at now?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "what happens next?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "what files has it produced?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "现在任务在哪个阶段？",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "approve G4",
+   "lang": "en",
+   "expect_tool": "approve",
+   "expect_args": {
+    "gate": "G4"
+   },
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "analyze this file: new_drop.xlsx",
+   "lang": "en",
+   "expect_tool": "analyze",
+   "expect_args": {},
+   "note": "a file outside the job",
+   "skill": null
+  },
+  {
+   "say": "compare the new .po with the last delivery",
+   "lang": "en",
+   "expect_tool": "compare_po",
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "summarise the style brief",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "who approved G1?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "is anything running right now?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "how far is the re-classification?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "progress question; must not start another run",
+   "skill": "reclassify"
+  },
+  {
+   "say": "LQA进度到哪了？",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "why is the CONTEXT stage showing a warning?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": null
+  },
+  {
+   "say": "can you explain what lqa_stale means?",
+   "lang": "en",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "",
+   "skill": "fix-gaps"
+  },
+  {
+   "say": "deliver the translations in our layout, one sheet per language",
+   "lang": "en",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "new output: no tool writes a client layout yet (#102)",
+   "skill": "diagnose-request"
+  },
+  {
+   "say": "give me a word count by speaker",
+   "lang": "en",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "new output: report (#102)",
+   "skill": "diagnose-request"
+  },
+  {
+   "say": "run LQA only on the dialogue strings",
+   "lang": "en",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "variant: rerun_lqa has no type filter; must not run all strings instead",
+   "skill": null
+  },
+  {
+   "say": "flag every UI string longer than 20 characters",
+   "lang": "en",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "new output: custom LQA rule (#103)",
+   "skill": null
+  },
+  {
+   "say": "能不能导出成TMX格式？",
+   "lang": "zh",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "new output: TMX export (#102)",
+   "skill": "diagnose-request"
+  },
+  {
+   "say": "按说话人统计一下字数",
+   "lang": "zh",
+   "expect_tool": "record_unmet",
+   "expect_args": {},
+   "note": "new output: report",
+   "skill": "diagnose-request"
+  },
+  {
+   "say": "把这个NPC的语气改得更随意一点",
+   "lang": "zh",
+   "expect_tool": null,
+   "expect_args": {},
+   "note": "judgment: propose, do not apply",
+   "skill": null
+  },
+  {
+   "say": "the target locale cn is wrong, please standardize it",
+   "lang": "en",
+   "expect_tool": "set_languages",
+   "expect_args": {},
+   "note": "standardize the current codes (cn -> zh-CN)",
+   "skill": null
+  },
+  {
+   "say": "把目标语言改成 zh-CN",
+   "lang": "zh",
+   "expect_tool": "set_languages",
+   "expect_args": {"target_locales": ["zh-CN"]},
+   "skill": null
+  },
+  {
+   "say": "also add French as a target language",
+   "lang": "en",
+   "expect_tool": "set_languages",
+   "expect_args": {},
+   "skill": null
+  }
+ ]
+}

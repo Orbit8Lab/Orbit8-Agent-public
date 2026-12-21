@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "templates": [
+    {
+      "id": "document-header",
+      "title": "Standard document header",
+      "kind": "document",
+      "stage": null,
+      "gate": null,
+      "language": "en",
+      "audience": "all",
+      "version": 2,
+      "path": "documents/Document-Header.md",
+      "formats": [
+        "md"
+      ],
+      "required": [
+        "**Project:**",
+        "**Doc:**"
+      ],
+      "description": "The header every project document starts with, and the versioning rules."
+    },
+    {
+      "id": "qa-test-plan",
+      "title": "QA / testing plan",
+      "kind": "document",
+      "stage": "INTAKE",
+      "gate": null,
+      "language": "en",
+      "audience": "internal + client PM",
+      "version": 2,
+      "path": "documents/QA-Test-Plan.md",
+      "formats": [
+        "md",
+        "docx"
+      ],
+      "required": [
+        "Definition of done",
+        "Open questions"
+      ],
+      "description": "Stages, goals, dataset, defect taxonomy, schedule, risks, definition of done."
+    },
+    {
+      "id": "project-roles-workflow",
+      "title": "Roles and workflow",
+      "kind": "document",
+      "stage": "INTAKE",
+      "gate": null,
+      "language": "en",
+      "audience": "all parties",
+      "version": 2,
+      "path": "documents/Project-Roles-Workflow.md",
+      "formats": [
+        "md",
+        "docx"
+      ],
+      "required": [],
+      "description": "Who does what, the delivery flow and who signs each gate."
+    },
+    {
+      "id": "dev-team-issues",
+      "title": "Issues to raise with the dev team",
+      "kind": "document",
+      "stage": "INGEST",
+      "gate": null,
+      "language": "en",
+      "audience": "dev team",
+      "version": 2,
+      "path": "documents/Dev-Team-Issues.md",
+      "formats": [
+        "md",
+        "docx"
+      ],
+      "required": [],
+      "description": "Export format, problems found in the source data, recommendations, questions."
+    },
+    {
+      "id": "dev-team-resources",
+      "title": "Resources needed from the dev team",
+      "kind": "document",
+      "stage": "INTAKE",
+      "gate": null,
+      "language": "en",
+      "audience": "dev team",
+      "version": 2,
+      "path": "documents/Dev-Team-Resources.md",
+      "formats": [
+        "md",
+        "docx"
+      ],
+      "required": [],
+      "description": "Checklist of what the client must send before work starts."
+    },
+    {
+      "id": "glossary-format",
+      "title": "Glossary formats",
+      "kind": "document",
+      "stage": "ASSET",
+      "gate": "G1",
+      "language": "en",
+      "audience": "internal + dev team",
+      "version": 2,
+      "path": "documents/Glossary-Format.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Rich JSON, the review/lock sheet and the per-locale RAG sheet."
+    },
+    {
+      "id": "mtpe-post-editing",
+      "title": "MTPE post-editing queue",
+      "kind": "document",
+      "stage": "PRODUCTION",
+      "gate": null,
+      "language": "en",
+      "audience": "post-editors",
+      "version": 2,
+      "path": "documents/MTPE-PostEditing-File.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Columns and rules of the post-editing file."
+    },
+    {
+      "id": "lqa-bug-report",
+      "title": "LQA bug report",
+      "kind": "document",
+      "stage": "LQA",
+      "gate": "G3",
+      "language": "en",
+      "audience": "client dev team",
+      "version": 2,
+      "path": "documents/LQA-Bug-Report.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Client-facing bug report: columns, companion sheets, round-trip rules."
+    },
+    {
+      "id": "lqa-regression-form",
+      "title": "LQA regression / fix-validation form",
+      "kind": "document",
+      "stage": "LQA",
+      "gate": null,
+      "language": "en",
+      "audience": "reviewers + client dev team",
+      "version": 2,
+      "path": "documents/LQA-Regression-Test-Form.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Validates fixes in a new build; diff report between drops."
+    },
+    {
+      "id": "ingame-test-plan",
+      "title": "In-game test plan",
+      "kind": "document",
+      "stage": "TESTING",
+      "gate": "G4",
+      "language": "en",
+      "audience": "testers",
+      "version": 2,
+      "path": "documents/InGame-Test-Plan.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Test cases per domain, sizing, exit criteria."
+    },
+    {
+      "id": "store-copy-sheet",
+      "title": "Store copy sheet",
+      "kind": "document",
+      "stage": "RELEASE",
+      "gate": null,
+      "language": "en",
+      "audience": "internal + client marketing",
+      "version": 2,
+      "path": "documents/Store-Copy-Sheet.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "Store-page copy with candidates, back-translations and limits."
+    },
+    {
+      "id": "asset-manifest",
+      "title": "Localization asset manifest",
+      "kind": "document",
+      "stage": "RELEASE",
+      "gate": "G5",
+      "language": "en",
+      "audience": "client dev team + internal",
+      "version": 2,
+      "path": "documents/Localization-Asset-Manifest.md",
+      "formats": [
+        "md",
+        "xlsx"
+      ],
+      "required": [],
+      "description": "What the delivered localization asset contains, and its changelog."
+    },
+    {
+      "id": "project-skeleton",
+      "title": "Project folder skeleton",
+      "kind": "project-skeleton",
+      "stage": null,
+      "gate": null,
+      "language": "en",
+      "audience": "internal",
+      "version": 1,
+      "path": "project-skeleton",
+      "formats": [
+        "zip"
+      ],
+      "required": [
+        "PROJECT.md"
+      ],
+      "description": "Folder layout for a new project: admin, received, work, deliverables, reference."
+    },
+    {
+      "id": "style-guide-zh-en",
+      "title": "Style guide: Chinese → English (starter)",
+      "kind": "style-guide",
+      "stage": "CONTEXT",
+      "gate": null,
+      "language": "en",
+      "audience": "translators + reviewers",
+      "version": 1,
+      "path": "style-guides/zh-CN-en.md",
+      "formats": [
+        "json"
+      ],
+      "required": [],
+      "pair": [
+        "zh-CN",
+        "en"
+      ],
+      "description": "Orbit8's starter rules for translating Chinese into English: punctuation, capitalisation, register by string type. Each rule says how it is checked."
+    },
+    {
+      "id": "style-guide-en-zh",
+      "title": "Style guide: English → Chinese (starter)",
+      "kind": "style-guide",
+      "stage": "CONTEXT",
+      "gate": null,
+      "language": "en",
+      "audience": "translators + reviewers",
+      "version": 1,
+      "path": "style-guides/en-zh-CN.md",
+      "formats": [
+        "json"
+      ],
+      "required": [],
+      "pair": [
+        "en",
+        "zh-CN"
+      ],
+      "description": "Orbit8's starter rules for translating English into Simplified Chinese: full-width punctuation, spacing, register by string type. Each rule says how it is checked."
+    },
+    {
+      "id": "intake-header-below-banner",
+      "title": "Intake script: header below banner rows",
+      "kind": "intake-script",
+      "stage": "INGEST",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/header-below-banner.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "Workbook whose header row sits below banner or notes rows, on one or several sheets with the same layout."
+    },
+    {
+      "id": "intake-rows-filtered",
+      "title": "Intake script: rows filtered by a column",
+      "kind": "intake-script",
+      "stage": "INGEST",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/rows-filtered-by-column.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "Only rows whose type/flag column has a given value are translatable; that column becomes context."
+    },
+    {
+      "id": "intake-key-value-lines",
+      "title": "Intake script: key = value lines",
+      "kind": "intake-script",
+      "stage": "INGEST",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/key-value-lines.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "Text file of key = value or key<TAB>value lines with comment lines as context."
+    },
+    {
+      "id": "intake-xml-elements",
+      "title": "Intake script: XML elements with ids",
+      "kind": "intake-script",
+      "stage": "INGEST",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/xml-elements.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "XML where each string is an element with an id-like attribute; inline tags kept verbatim."
+    },
+    {
+      "id": "pairs-two-file-join",
+      "title": "Pairs script: source + target export joined on key",
+      "kind": "intake-script",
+      "stage": "LQA",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/pairs-two-file-join.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "Translation pairs for LQA from a source export and a per-locale export, joined on the id column."
+    },
+    {
+      "id": "pairs-bilingual-columns",
+      "title": "Pairs script: source and target columns",
+      "kind": "intake-script",
+      "stage": "LQA",
+      "gate": null,
+      "language": "en",
+      "audience": "intake agent + engineers",
+      "version": 1,
+      "path": "intake-scripts/pairs-bilingual-columns.py",
+      "formats": [
+        "py"
+      ],
+      "required": [],
+      "description": "Translation pairs for LQA from one sheet with a source and a target column; other languages ignored."
+    }
+  ]
+}
